@@ -67,29 +67,29 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: "conseils",
     slug: "conseils-agronomiques",
     icon: "compass",
-    image: "/images/soil-preparation-inspection.jpg",
+    image: "/images/advisory-training-showcase.jpg",
     title: {
-      fr: "Conseils Agronomiques & Diagnostics",
-      en: "Agronomic Advisory & Field Diagnostics",
+      fr: "Conseils Agronomiques & Formations",
+      en: "Agronomic Advisory & Training",
     },
     shortDesc: {
-      fr: "Expertise technique sur le choix variétal, la fertilisation raisonnée et la protection des cultures.",
-      en: "Technical expertise on variety selection, balanced fertilization, and integrated crop protection.",
+      fr: "Diagnostics terrain, séminaires techniques, fertilisation raisonnée et protection sanitaire.",
+      en: "Field diagnostics, technical workshops, balanced fertilization, and crop & livestock health.",
     },
     fullDesc: {
-      fr: "Nos techniciens conseillent les exploitants à chaque étape décisive : analyse des besoins culturaux, choix des semences adaptées au microclimat, plans de fumure et lutte raisonnée contre les ravageurs.",
-      en: "Our agronomists advise growers at every critical stage: crop needs analysis, climate-adapted seed selection, fertilization plans, and integrated pest management.",
+      fr: "Nos ingénieurs et techniciens conseillent et forment les producteurs en salle comme sur parcelle : analyse des sols, choix variétal, plans de fumure, lutte phytosanitaire et conduite d'élevage.",
+      en: "Our agronomists advise and train producers both in workshops and in the field: soil preparation, variety selection, fertilization schedules, pest control, and livestock management.",
     },
     highlights: {
       fr: [
-        "Diagnostic phytosanitaire rapide directement sur parcelle",
-        "Calendriers de traitement et dosages sécurisés",
-        "Optimisation des rendements et réduction des pertes post-récolte",
+        "Formations pratiques en salle et sur le terrain pour producteurs et équipes",
+        "Diagnostic phytosanitaire et contrôle biosécurité sur exploitation",
+        "Optimisation des rendements agricoles et zootechniques",
       ],
       en: [
-        "Fast on-field phytosanitary diagnostics",
-        "Safe treatment calendars and precise dosage guidance",
-        "Yield optimization and post-harvest loss reduction",
+        "Practical classroom and on-field trainings for producers and farm teams",
+        "Phytosanitary diagnostics and on-farm biosecurity inspections",
+        "Optimization of both crop and livestock yields",
       ],
     },
   },
@@ -127,7 +127,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: "phytosanitaires",
     slug: "produits-phytosanitaires-intrants",
     icon: "shield",
-    image: "/images/phytosanitary-inputs.jpg",
+    image: "/images/inputs-sanitary-showcase.jpg",
     title: {
       fr: "Produits Phytosanitaires & Intrants",
       en: "Phytosanitary Products & Farm Inputs",
@@ -157,29 +157,29 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: "agropastoral",
     slug: "entreprises-agro-pastorales",
     icon: "tractor",
-    image: "/images/agropastoral-santchou.jpg",
+    image: "/images/agropastoral-showcase.jpg",
     title: {
-      fr: "Activités Agro-Pastorales Intégrées",
-      en: "Integrated Agro-Pastoral Operations",
+      fr: "Activités Agro-Pastorales & Pisciculture",
+      en: "Agro-Pastoral Operations & Aquaculture",
     },
     shortDesc: {
-      fr: "Synergie entre agriculture durable et élevage sur notre bassin de production de Santchou.",
-      en: "Synergy between sustainable crop farming and livestock across our Santchou production basin.",
+      fr: "Élevage bovin laitier, aviculture, pisciculture (silures), élevage porcin et gestion fourragère.",
+      en: "Dairy & beef cattle, poultry farming, catfish aquaculture, swine, and forage management.",
     },
     fullDesc: {
-      fr: "Sur le site de Kassalafam (Santchou) et dans la Menoua, Best Agriculture développe des systèmes agro-pastoraux complémentaires valorisant la matière organique et la diversification des revenus ruraux.",
-      en: "At our Kassalafam (Santchou) site and across Menoua, Best Agriculture develops complementary agro-pastoral systems that recycle organic matter and diversify rural farm income.",
+      fr: "Sur le site de Kassalafam (Santchou) et dans la Menoua, Best Agriculture développe et encadre des unités agro-pastorales complètes : bovins laitiers et zébus, volailles de chair, bassins piscicoles de silures, élevage porcin et conservation fourragère.",
+      en: "At our Kassalafam (Santchou) site and across Menoua, Best Agriculture operates and coaches complete agro-pastoral units: dairy and zebu cattle, broiler poultry, catfish aquaculture tanks, swine, and silage forage.",
     },
     highlights: {
       fr: [
-        "Valorisation des fumures organiques pour régénérer les parcelles",
-        "Cultures pérennes (plantain, cacao) et élevage associé",
-        "Modèle résilient face aux variations climatiques",
+        "Suivi zootechnique : bovins laitiers, volailles, porcs et pisciculture",
+        "Gestion fourragère (ensilage) et valorisation de la fumure organique",
+        "Intégration durable avec les cultures vivrières et pérennes",
       ],
       en: [
-        "Organic manure valorization to regenerate cultivated plots",
-        "Perennial crops (plantain, cocoa) integrated with livestock",
-        "Climate-resilient farming model",
+        "Livestock management: dairy cattle, poultry, swine, and catfish aquaculture",
+        "Forage conservation (silage) and organic manure valorization",
+        "Sustainable integration with food and perennial crops",
       ],
     },
   },
@@ -564,9 +564,19 @@ export const SITE_COPY = {
   },
 };
 
+export type FieldGalleryCategory =
+  | "principales"
+  | "elevage"
+  | "cultures"
+  | "formations"
+  | "all";
+
 export type FieldGalleryItem = {
   id: string;
   image: string;
+  category: Exclude<FieldGalleryCategory, "all" | "principales">;
+  featured?: boolean;
+  objectPosition?: string;
   tag: Record<Locale, string>;
   title: Record<Locale, string>;
   caption: Record<Locale, string>;
@@ -574,9 +584,44 @@ export type FieldGalleryItem = {
 
 export const FIELD_GALLERY: FieldGalleryItem[] = [
   {
+    id: "dairy-cattle",
+    image: "/images/dairy-cattle-feeding.jpg",
+    category: "elevage",
+    featured: true,
+    objectPosition: "center 45%",
+    tag: { fr: "Élevage Bovin Laitier", en: "Dairy Cattle" },
+    title: {
+      fr: "Unité laitière et alimentation en fourrage vert",
+      en: "Dairy cattle unit & fresh green forage feeding",
+    },
+    caption: {
+      fr: "Conduite d'élevage bovin moderne adossée à nos parcelles fourragères de maïs.",
+      en: "Modern dairy herd management backed directly by green maize forage plots.",
+    },
+  },
+  {
+    id: "cocoa-team",
+    image: "/images/cocoa-producers-advisory.jpg",
+    category: "cultures",
+    featured: true,
+    objectPosition: "center 25%",
+    tag: { fr: "Accompagnement Cacao", en: "Cocoa Coaching" },
+    title: {
+      fr: "Encadrement des producteurs en cacaoyère",
+      en: "Coaching cocoa growers in the plantation",
+    },
+    caption: {
+      fr: "Visite technique conjointe avec les exploitants pour sécuriser la qualité et le rendement des cabosses.",
+      en: "Joint technical visit with growers to secure pod health and harvest yields.",
+    },
+  },
+  {
     id: "brigade",
     image: "/images/team-field-brigade.jpg",
-    tag: { fr: "Équipe Terrain", en: "Field Brigade" },
+    category: "formations",
+    featured: true,
+    objectPosition: "center 22%",
+    tag: { fr: "Brigade Terrain", en: "Field Brigade" },
     title: {
       fr: "Notre brigade d'intervention agricole",
       en: "Our agricultural field intervention team",
@@ -587,9 +632,44 @@ export const FIELD_GALLERY: FieldGalleryItem[] = [
     },
   },
   {
+    id: "team-briefing",
+    image: "/images/agronomy-team-briefing.jpg",
+    category: "formations",
+    featured: true,
+    objectPosition: "center 30%",
+    tag: { fr: "Coordination & Conseil", en: "Strategy & Briefing" },
+    title: {
+      fr: "Séance de cadrage et planification technique",
+      en: "Technical planning & team briefing session",
+    },
+    caption: {
+      fr: "Préparation rigoureuse des missions terrain et suivi des protocoles agronomiques.",
+      en: "Structured planning of field missions and agronomic protocol reviews.",
+    },
+  },
+  {
+    id: "livestock-ranch",
+    image: "/images/livestock-ranch-inspection.jpg",
+    category: "elevage",
+    featured: true,
+    objectPosition: "center 35%",
+    tag: { fr: "Suivi Pastoral", en: "Pastoral Inspection" },
+    title: {
+      fr: "Audit et suivi zootechnique sur pâturage",
+      en: "On-pasture livestock audit & supervision",
+    },
+    caption: {
+      fr: "Évaluation sanitaire et alimentaire des troupeaux bovins directement sur site.",
+      en: "On-site health and nutrition evaluation of grazing cattle herds.",
+    },
+  },
+  {
     id: "maize",
     image: "/images/maize-plantation-field.jpg",
-    tag: { fr: "Productions", en: "Production" },
+    category: "cultures",
+    featured: true,
+    objectPosition: "center 55%",
+    tag: { fr: "Productions Vivrières", en: "Crop Production" },
     title: {
       fr: "Suivi de parcelle de maïs en pleine levée",
       en: "Monitoring a thriving maize plantation",
@@ -600,21 +680,85 @@ export const FIELD_GALLERY: FieldGalleryItem[] = [
     },
   },
   {
-    id: "cocoa-team",
-    image: "/images/cocoa-producers-advisory.jpg",
-    tag: { fr: "Accompagnement", en: "Farmer Coaching" },
+    id: "poultry-supervision",
+    image: "/images/poultry-farm-supervision.jpg",
+    category: "elevage",
+    objectPosition: "center 28%",
+    tag: { fr: "Aviculture", en: "Poultry Farming" },
     title: {
-      fr: "Encadrement des producteurs en cacaoyère",
-      en: "Coaching cocoa growers in the plantation",
+      fr: "Supervision d'élevage avicole moderne",
+      en: "Modern broiler poultry farm supervision",
     },
     caption: {
-      fr: "Visite technique conjointe avec les exploitants pour améliorer la qualité et le rendement des cabosses.",
-      en: "Joint technical visit with growers to improve pod health and harvest yields.",
+      fr: "Suivi de la prophylaxie, de l'ambiance du bâtiment et des performances de croissance.",
+      en: "Prophylaxis monitoring, housing environment control, and flock growth tracking.",
+    },
+  },
+  {
+    id: "catfish-harvest",
+    image: "/images/catfish-aquaculture-harvest.jpg",
+    category: "elevage",
+    objectPosition: "center 45%",
+    tag: { fr: "Pisciculture", en: "Aquaculture" },
+    title: {
+      fr: "Récolte et tri de silures en bassin",
+      en: "Catfish harvest & sorting in aquaculture tanks",
+    },
+    caption: {
+      fr: "Production piscicole intensive à forte densité avec maîtrise de la qualité d'eau.",
+      en: "High-density catfish farming with controlled water quality and feeding.",
+    },
+  },
+  {
+    id: "biosecurity-lab",
+    image: "/images/biosecurity-lab-inspection.jpg",
+    category: "cultures",
+    objectPosition: "center 20%",
+    tag: { fr: "Contrôle & Biosécurité", en: "Biosecurity & Lab" },
+    title: {
+      fr: "Prélèvement et contrôle sanitaire rigoureux",
+      en: "Careful sampling & sanitary inspection",
+    },
+    caption: {
+      fr: "Respect strict des normes d'hygiène lors des diagnostics et contrôles d'intrants.",
+      en: "Strict hygiene standards during field diagnostics and input quality checks.",
+    },
+  },
+  {
+    id: "producer-workshop",
+    image: "/images/producer-workshop-training.jpg",
+    category: "formations",
+    objectPosition: "center 45%",
+    tag: { fr: "Séminaire Producteurs", en: "Producer Workshop" },
+    title: {
+      fr: "Formation en salle des agriculteurs partenaires",
+      en: "Classroom training for partner farmers",
+    },
+    caption: {
+      fr: "Renforcement des capacités sur les itinéraires techniques et la rentabilité des exploitations.",
+      en: "Capacity building on crop technical itineraries and farm profitability.",
+    },
+  },
+  {
+    id: "field-training",
+    image: "/images/field-training-session.jpg",
+    category: "formations",
+    objectPosition: "center 28%",
+    tag: { fr: "Formation Terrain", en: "Field Training" },
+    title: {
+      fr: "Briefing pratique avant intervention sur parcelle",
+      en: "Practical outdoor briefing before field operations",
+    },
+    caption: {
+      fr: "Encadrement des équipes et stagiaires sur les bonnes pratiques agricoles et de sécurité.",
+      en: "Coaching field teams and trainees on Good Agricultural Practices and safety.",
     },
   },
   {
     id: "diagnosis",
     image: "/images/cocoa-pod-phytosanitary-diagnosis.jpg",
+    category: "cultures",
+    objectPosition: "center 45%",
     tag: { fr: "Diagnostic Phytosanitaire", en: "Phytosanitary Diagnosis" },
     title: {
       fr: "Détection précoce de la pourriture brune",
@@ -626,9 +770,56 @@ export const FIELD_GALLERY: FieldGalleryItem[] = [
     },
   },
   {
+    id: "forage-silage",
+    image: "/images/forage-silage-barn.jpg",
+    category: "elevage",
+    objectPosition: "center 45%",
+    tag: { fr: "Nutrition Animale", en: "Animal Nutrition" },
+    title: {
+      fr: "Conservation fourragère et balles d'ensilage",
+      en: "Forage conservation & wrapped silage bales",
+    },
+    caption: {
+      fr: "Sécurisation des réserves alimentaires pour le cheptel durant la saison sèche.",
+      en: "Securing nutritious feed reserves for livestock throughout the dry season.",
+    },
+  },
+  {
+    id: "cattle-herd",
+    image: "/images/cattle-herd-pasture.jpg",
+    category: "elevage",
+    objectPosition: "center 50%",
+    tag: { fr: "Cheptel Bovin", en: "Cattle Herd" },
+    title: {
+      fr: "Troupeau bovin sur les hauteurs de l'Ouest",
+      en: "Cattle herd in the West Cameroon highlands",
+    },
+    caption: {
+      fr: "Gestion pastorale et suivi sanitaire des élevages bovins de la région.",
+      en: "Pastoral management and health monitoring for regional cattle herds.",
+    },
+  },
+  {
+    id: "poultry-closeup",
+    image: "/images/poultry-flock-closeup.jpg",
+    category: "elevage",
+    objectPosition: "center 30%",
+    tag: { fr: "Qualité Avicole", en: "Poultry Quality" },
+    title: {
+      fr: "Sujets reproducteurs et volailles en pleine santé",
+      en: "Healthy breeding stock & poultry flocks",
+    },
+    caption: {
+      fr: "Programmes alimentaires et suivi sanitaire garantissant vigueur et productivité.",
+      en: "Feed programs and health monitoring ensuring flock vigor and productivity.",
+    },
+  },
+  {
     id: "soil",
     image: "/images/soil-preparation-inspection.jpg",
-    tag: { fr: "Conseil Agronomique", en: "Agronomic Advisory" },
+    category: "cultures",
+    objectPosition: "center 32%",
+    tag: { fr: "Préparation des Sols", en: "Soil Preparation" },
     title: {
       fr: "Inspection après labour et préparation du sol",
       en: "Post-tillage & soil preparation inspection",
@@ -641,6 +832,8 @@ export const FIELD_GALLERY: FieldGalleryItem[] = [
   {
     id: "nursery",
     image: "/images/nursery-grafting-seedlings.jpg",
+    category: "cultures",
+    objectPosition: "center 25%",
     tag: { fr: "Pépinière & Horticulture", en: "Nursery & Horticulture" },
     title: {
       fr: "Greffage et contrôle des plants en pépinière",
@@ -654,6 +847,8 @@ export const FIELD_GALLERY: FieldGalleryItem[] = [
   {
     id: "soil-work",
     image: "/images/team-field-soil-work.jpg",
+    category: "formations",
+    objectPosition: "center 25%",
     tag: { fr: "Travaux Pratiques", en: "Hands-On Fieldwork" },
     title: {
       fr: "Implantation et travaux de terrain",

@@ -7,8 +7,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Productions agricoles, conseils agronomiques, accompagnement des producteurs et vente de produits phytosanitaires & intrants certifiés à Dschang Foreke et Santchou.",
   path: "/",
-  image: "/images/hero-highlands.jpg",
-  imageAlt: "Hauts plateaux agricoles de Dschang — BEST AGRICULTURE",
+  image: "/images/hero-best-agriculture.jpg",
+  imageAlt: "Best Agriculture — Productions, élevage et accompagnement sur le terrain (Dschang & Santchou)",
 });
 
 export default function HomePage() {

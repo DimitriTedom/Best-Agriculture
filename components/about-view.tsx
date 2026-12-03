@@ -77,11 +77,11 @@ export function AboutView() {
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border shadow-xl lg:col-span-6">
             <Image
-              src="/images/team-field-brigade.jpg"
-              alt="Brigade terrain de Best Agriculture dans la Menoua, Ouest Cameroun"
+              src="/images/ranch-brigade-showcase.jpg"
+              alt="Suivi pastoral et brigade terrain Best Agriculture dans l'Ouest Cameroun"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-top"
+              className="object-cover"
             />
           </div>
 
@@ -135,32 +135,42 @@ export function AboutView() {
             </h2>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {FIELD_GALLERY.filter((item) => item.id !== "brigade")
-              .slice(0, 4)
-              .map((item) => (
-                <figure
-                  key={item.id}
-                  className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-forest-100">
-                    <Image
-                      src={item.image}
-                      alt={item.title[locale]}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <figcaption className="p-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-forest-700">
-                      {item.tag[locale]}
-                    </p>
-                    <p className="mt-1 font-serif text-sm font-bold text-foreground">
-                      {item.title[locale]}
-                    </p>
-                  </figcaption>
-                </figure>
-              ))}
+            {FIELD_GALLERY.filter((item) =>
+              [
+                "dairy-cattle",
+                "team-briefing",
+                "poultry-supervision",
+                "catfish-harvest",
+                "biosecurity-lab",
+                "producer-workshop",
+                "cocoa-team",
+                "nursery",
+              ].includes(item.id)
+            ).map((item) => (
+              <figure
+                key={item.id}
+                className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-forest-100">
+                  <Image
+                    src={item.image}
+                    alt={item.title[locale]}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    style={{ objectPosition: item.objectPosition || "center center" }}
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="p-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-forest-700">
+                    {item.tag[locale]}
+                  </p>
+                  <p className="mt-1 font-serif text-sm font-bold text-foreground">
+                    {item.title[locale]}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
 

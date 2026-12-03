@@ -7,8 +7,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Catalogue des produits phytosanitaires homologués, engrais NPK, amendements, semences hybrides F1 certifiées et équipements agricoles disponibles chez Best Agriculture à Dschang Foreke.",
   path: "/produits",
-  image: "/images/phytosanitary-inputs.jpg",
-  imageAlt: "Comptoir de produits phytosanitaires et intrants agricoles à Dschang Foreke",
+  image: "/images/inputs-sanitary-showcase.jpg",
+  imageAlt: "Contrôle sanitaire, diagnostic phytosanitaire et intrants agricoles — BEST AGRICULTURE",
   keywords: ["fongicides", "insecticides", "herbicides", "engrais NPK", "semences certifiées"],
 });
 

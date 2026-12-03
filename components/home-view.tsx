@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -29,8 +30,10 @@ import {
   SERVICES_DATA,
   SITE_COPY,
   getWhatsAppLink,
+  type FieldGalleryCategory,
   type ServiceItem,
 } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
 const SERVICE_ICONS: Record<ServiceItem["icon"], React.ComponentType<{ className?: string }>> = {
   sprout: Sprout,
@@ -43,7 +46,22 @@ const SERVICE_ICONS: Record<ServiceItem["icon"], React.ComponentType<{ className
 
 export function HomeView() {
   const { locale } = useLanguage();
+  const [galleryTab, setGalleryTab] = useState<FieldGalleryCategory>("principales");
   const featuredProducts = PRODUCTS_DATA.slice(0, 4);
+
+  const galleryTabs: { id: FieldGalleryCategory; label: { fr: string; en: string } }[] = [
+    { id: "principales", label: { fr: "Temps forts", en: "Highlights" } },
+    { id: "elevage", label: { fr: "Élevage & Pisciculture", en: "Livestock & Aquaculture" } },
+    { id: "cultures", label: { fr: "Cultures & Diagnostics", en: "Crops & Diagnostics" } },
+    { id: "formations", label: { fr: "Formations & Équipes", en: "Training & Teams" } },
+    { id: "all", label: { fr: "Toutes les photos", en: "All Photos" } },
+  ];
+
+  const visibleGallery = FIELD_GALLERY.filter((item) => {
+    if (galleryTab === "principales") return Boolean(item.featured);
+    if (galleryTab === "all") return true;
+    return item.category === galleryTab;
+  });
 
   const waHref = getWhatsAppLink(
     locale === "fr"
@@ -53,18 +71,18 @@ export function HomeView() {
 
   return (
     <div className="overflow-x-clip">
-      {/* HERO SECTION */}
+      {/* HERO SECTION — 100% REAL ENTERPRISE PHOTOGRAPHY */}
       <section className="relative isolate min-h-[82vh] w-full overflow-hidden bg-forest-950">
         <Image
-          src="/images/hero-highlands.jpg"
-          alt="Hauts plateaux agricoles de Dschang, Ouest Cameroun — Best Agriculture"
+          src="/images/hero-best-agriculture.jpg"
+          alt="Best Agriculture — Cultures de maïs, élevage laitier et accompagnement cacaoyer au Cameroun"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-75"
+          className="object-cover object-center opacity-80"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-950/92 via-forest-950/72 to-forest-950/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-forest-950/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-forest-950/92 via-forest-950/68 to-forest-950/32" />
+        <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-forest-950/35" />
 
         <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-12 px-4 pb-20 pt-20 sm:px-6 lg:flex-row lg:items-end lg:px-8 lg:pb-24 lg:pt-28">
           <div className="max-w-2xl space-y-6">
@@ -268,10 +286,10 @@ export function HomeView() {
               <p className="text-base leading-relaxed text-muted-foreground">
                 {SITE_COPY.homeSections.catalogSubtitle[locale]}
               </p>
-              <div className="relative h-64 w-full overflow-hidden rounded-3xl border border-border shadow-md">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-border shadow-md">
                 <Image
-                  src="/images/phytosanitary-inputs.jpg"
-                  alt="Boutique d'intrants agricoles et produits phytosanitaires Best Agriculture"
+                  src="/images/inputs-sanitary-showcase.jpg"
+                  alt="Contrôle biosécurité et diagnostic phytosanitaire sur parcelle — Best Agriculture"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
@@ -327,8 +345,8 @@ export function HomeView() {
           <div className="relative">
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border shadow-xl">
               <Image
-                src="/images/agropastoral-santchou.jpg"
-                alt="Exploitation agro-pastorale à Santchou, Menoua, Cameroun"
+                src="/images/agropastoral-showcase.jpg"
+                alt="Élevage bovin laitier, aviculture et pisciculture — Best Agriculture"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
@@ -401,7 +419,7 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* FIELD GALLERY — REAL ENTERPRISE PHOTOS */}
+      {/* FIELD GALLERY — 100% REAL ENTERPRISE PHOTOS WITH CATEGORY FILTERS */}
       <section className="border-t border-border bg-secondary/35 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -416,8 +434,8 @@ export function HomeView() {
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground">
                 {locale === "fr"
-                  ? "Du diagnostic phytosanitaire en cacaoyère au suivi des parcelles de maïs et des pépinières : découvrez Best Agriculture en action."
-                  : "From phytosanitary diagnostics in cocoa groves to maize field monitoring and nursery grafting: see Best Agriculture in action."}
+                  ? "Élevage bovin et avicole, pisciculture, cacaoyères, maïs, formations et brigades terrain : découvrez la réalité quotidienne de Best Agriculture."
+                  : "Dairy cattle and poultry, aquaculture, cocoa groves, maize fields, workshops, and field brigades: discover Best Agriculture in action."}
               </p>
             </div>
             <Button
@@ -432,23 +450,42 @@ export function HomeView() {
             </Button>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FIELD_GALLERY.slice(0, 6).map((item, idx) => (
-              <BlurFade key={item.id} delay={idx * 0.05}>
-                <figure className="group overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition hover:shadow-lg">
+          <div className="mt-8 flex flex-wrap gap-2">
+            {galleryTabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setGalleryTab(tab.id)}
+                className={cn(
+                  "rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm",
+                  galleryTab === tab.id
+                    ? "bg-forest-800 text-white shadow-sm"
+                    : "border border-border bg-card text-foreground/80 hover:bg-secondary"
+                )}
+              >
+                {tab.label[locale]}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleGallery.map((item, idx) => (
+              <BlurFade key={`${galleryTab}-${item.id}`} delay={Math.min(idx * 0.04, 0.25)}>
+                <figure className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition hover:shadow-lg">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-forest-100">
                     <Image
                       src={item.image}
                       alt={item.title[locale]}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      style={{ objectPosition: item.objectPosition || "center center" }}
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute left-3.5 top-3.5 rounded-full bg-forest-950/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-harvest-300 backdrop-blur-sm">
                       {item.tag[locale]}
                     </span>
                   </div>
-                  <figcaption className="p-5">
+                  <figcaption className="flex-1 p-5">
                     <h3 className="font-serif text-lg font-bold text-foreground">
                       {item.title[locale]}
                     </h3>

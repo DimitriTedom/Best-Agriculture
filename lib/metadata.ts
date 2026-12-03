@@ -5,7 +5,7 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://best-agriculture.com"
 ).replace(/\/$/, "");
 
-export const DEFAULT_OG_IMAGE = "/images/hero-highlands.jpg";
+export const DEFAULT_OG_IMAGE = "/images/hero-best-agriculture.jpg";
 
 interface PageMetadataOptions {
   title: string;

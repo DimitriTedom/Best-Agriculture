@@ -7,8 +7,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Productions agricoles, conseils agronomiques, accompagnement et suivi des producteurs, produits phytosanitaires, agro-pastoralisme, horticulture et sylviculture à Dschang et Santchou.",
   path: "/services",
-  image: "/images/agronomy-advisory.jpg",
-  imageAlt: "Conseil agronomique et suivi des producteurs — BEST AGRICULTURE",
+  image: "/images/advisory-training-showcase.jpg",
+  imageAlt: "Formations, conseil agronomique et suivi des producteurs — BEST AGRICULTURE",
   keywords: ["conseil agronomique", "suivi des producteurs", "horticulture", "sylviculture"],
 });
 
