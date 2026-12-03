@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       {
         src: "/images/logo-best-agriculture.png",
-        sizes: "222x252",
+        sizes: "512x569",
         type: "image/png",
       },
     ],
