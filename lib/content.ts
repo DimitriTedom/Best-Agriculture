@@ -639,8 +639,8 @@ export const FIELD_GALLERY: FieldGalleryItem[] = [
     objectPosition: "center 30%",
     tag: { fr: "Coordination & Conseil", en: "Strategy & Briefing" },
     title: {
-      fr: "Séance de cadrage et planification technique",
-      en: "Technical planning & team briefing session",
+      fr: "Séance de conseils et planification technique",
+      en: "Advisory & technical planning session",
     },
     caption: {
       fr: "Préparation rigoureuse des missions terrain et suivi des protocoles agronomiques.",
@@ -655,8 +655,8 @@ export const FIELD_GALLERY: FieldGalleryItem[] = [
     objectPosition: "center 35%",
     tag: { fr: "Suivi Pastoral", en: "Pastoral Inspection" },
     title: {
-      fr: "Audit et suivi zootechnique sur pâturage",
-      en: "On-pasture livestock audit & supervision",
+      fr: "Conseils et suivi zootechnique des pâturages",
+      en: "Advisory & livestock pasture monitoring",
     },
     caption: {
       fr: "Évaluation sanitaire et alimentaire des troupeaux bovins directement sur site.",
